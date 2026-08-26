@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery — Stone Studies</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <span class="loader-label">ENTERING GALLERY</span>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+    </div>
+  </div>
+
+  <!-- 3D canvas sits fixed behind everything -->
+  <canvas id="scene"></canvas>
+
+  <!-- Scroll progress rail -->
+  <div class="rail" aria-hidden="true">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <div class="rail-marks">
+      <span class="rail-mark active" data-index="0">I</span>
+      <span class="rail-mark" data-index="1">II</span>
+      <span class="rail-mark" data-index="2">III</span>
+    </div>
+  </div>
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <span class="wordmark">STONE&nbsp;STUDIES</span>
+    <span class="scroll-hint">SCROLL TO WALK THROUGH ↓</span>
+  </header>
+
+  <!-- Scroll-driving sections. Each is one viewport tall; content is an -->
+  <!-- absolutely-placed placard so the canvas stays visible behind it. -->
+  <main>
+    <section class="panel" data-index="0">
+      <div class="placard">
+        <span class="placard-eyebrow">STUDY&nbsp;NO.&nbsp;01 — MARBLE</span>
+        <h1 class="placard-title">Marble&nbsp;Bust</h1>
+        <p class="placard-copy">
+          Quarried stone, hand-finished. A classical study in
+          weight and repose, carved to hold light along every plane.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" data-index="1">
+      <div class="placard placard-right">
+        <span class="placard-eyebrow">STUDY&nbsp;NO.&nbsp;02 — CONCRETE</span>
+        <h1 class="placard-title">Concrete&nbsp;Cat</h1>
+        <p class="placard-copy">
+          Cast rather than carved. A modern material given
+          a watchful, ancient posture — guardian of the second room.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" data-index="2">
+      <div class="placard">
+        <span class="placard-eyebrow">STUDY&nbsp;NO.&nbsp;03 — STONE</span>
+        <h1 class="placard-title">Bull&nbsp;Head</h1>
+        <p class="placard-copy">
+          Broad-browed and unadorned. The final piece in the
+          walk, set low so its horns catch the last light of the room.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Import map: three.js core + addons (GLTFLoader) from CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
